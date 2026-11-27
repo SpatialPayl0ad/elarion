@@ -1,11 +1,11 @@
 # Work session handoff
 
-- **Date / module / work item:** 2026-11-27 ET / ELARION / CORE-01 Foundation Session 002.
-- **Repository / branch / HEAD:** `SpatialPayl0ad/elarion` / `test/foundation-session-002` / commit containing this checkpoint. Base is Foundation 001 commit `15d49fbe4c5ddf86242c0d6501e6a0176dff6253`.
-- **Production deployed commit:** Unchecked. Validation used synthetic data and mock readers.
-- **Changed files and outcome:** Added JSON Schema, fixtures, test double and test instructions under [contracts/v1/status](../contracts/v1/status/README.md). Linked the fixture conventions from the decision register.
-- **Evidence:** `python -m unittest discover -s contracts/v1/status -p 'test_status.py' -v` passed 10 tests on Linux with Python 3.12.14 and jsonschema 4.26.0. Includes 13 denial scenarios with zero reader calls, response validation, provenance and timestamp preservation, and peer isolation after a synthetic timeout.
-- **Still blocked:** Binding, freshness and provenance conventions require architecture review before live adoption. PR-owned authenticated read availability remains unverified. The canonical CORE-01 gate and separate authorization apply to staging or live integration.
-- **DO NOT REPEAT:** Foundation 001 repository inventory or earlier module release checks. Reuse the synthetic manifest, error shapes and validation pattern.
-- **NEXT ACTION:** Review the [open fixture conventions](../contracts/v1/status/README.md#open-contract-decisions), then use the approved conventions to draft synthetic `calendar.read` cases for bounded date windows and pagination.
+- **Date / module / work item:** 2026-11-27 ET / ELARION / CORE-01 Foundation Session 003.
+- **Repository / branch / HEAD:** `SpatialPayl0ad/elarion` / `test/foundation-session-003` / commit containing this checkpoint. Base is Foundation 002 at `2b50ad0ff233293aa399b6bbaf10a39d350bb148`.
+- **Production deployed commit:** Unchecked. Validation used synthetic data only.
+- **Changed files and outcome:** Added the [calendar schema, fixtures and tests](../contracts/v1/calendar/README.md), and recorded the fixture decisions. Preserved Foundation 002 status files.
+- **Evidence:** On Linux, `PYTHONPATH=contracts/v1/status python -m unittest discover -s contracts/v1/calendar -p 'test_calendar.py' -v` passed 8 tests, including 20 denial fixtures and 5 continuation denials with no protected read. Pagination matched both expected pages after the source changed. `python -m unittest discover -s contracts/v1/status -p 'test_status.py' -v` passed 10 tests, including peer isolation.
+- **Still blocked:** Live cursor policy, calendar limits, freshness, provenance, and authenticated PR projections require review. The canonical CORE-01 gate and separate authorization apply to staging and live integration.
+- **DO NOT REPEAT:** Foundation repository inventory or live release checks. Reuse the status and calendar fixture patterns.
+- **NEXT ACTION:** Review the calendar fixture conventions. In a separately scoped session, draft synthetic delivery evidence cases for reservation, confirmed delivery, and conflicting observations.
 - **Ledger synchronized?** No. The AEGIS ledger sync remains pending a separately scoped documentation update.

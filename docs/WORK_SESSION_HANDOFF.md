@@ -1,11 +1,11 @@
 # Work session handoff
 
-- **Date / module / work item:** 2026-11-27 ET / ELARION / CORE-01 Foundation Session 001.
-- **Repository / branch / HEAD:** `SpatialPayl0ad/elarion` / `docs/foundation-session-001` / commit containing this checkpoint. Base `main` at `d8cc5100e757449734a3ca219af2d5f60df94234` contained an initial README.
-- **Production deployed commit:** Unchecked this session. Foundation is design only.
-- **Changed files and outcome:** Repository instructions and entry point, architecture, Module Contract v1, PR pilot design, decisions and this checkpoint.
-- **Evidence:** Static validation passed for 7 Markdown files, 6 local links, 8 contract coverage checks and 6 pilot coverage checks. Runtime acceptance is outside this checkpoint.
-- **Still blocked:** Pilot source mapping and suitable authenticated PR read projections are unverified. Staging or live integration requires separate authorization and the canonical CORE-01 gate.
-- **DO NOT REPEAT:** Initial repository inventory or earlier module release checks. Reuse this contract and the AEGIS publishing path map.
-- **NEXT ACTION:** In the next authorized session, draft synthetic response and denial fixtures for the three pilot queries, starting with `status.read`. Requires contract review and uses local data only.
-- **Ledger synchronized?** No. AEGIS cross-repository ledger sync is pending a separately scoped documentation update. The master plan remains authoritative.
+- **Date / module / work item:** 2026-11-27 ET / ELARION / CORE-01 Foundation Session 002.
+- **Repository / branch / HEAD:** `SpatialPayl0ad/elarion` / `test/foundation-session-002` / commit containing this checkpoint. Base is Foundation 001 commit `15d49fbe4c5ddf86242c0d6501e6a0176dff6253`.
+- **Production deployed commit:** Unchecked. Validation used synthetic data and mock readers.
+- **Changed files and outcome:** Added JSON Schema, fixtures, test double and test instructions under [contracts/v1/status](../contracts/v1/status/README.md). Linked the fixture conventions from the decision register.
+- **Evidence:** `python -m unittest discover -s contracts/v1/status -p 'test_status.py' -v` passed 10 tests on Linux with Python 3.12.14 and jsonschema 4.26.0. Includes 13 denial scenarios with zero reader calls, response validation, provenance and timestamp preservation, and peer isolation after a synthetic timeout.
+- **Still blocked:** Binding, freshness and provenance conventions require architecture review before live adoption. PR-owned authenticated read availability remains unverified. The canonical CORE-01 gate and separate authorization apply to staging or live integration.
+- **DO NOT REPEAT:** Foundation 001 repository inventory or earlier module release checks. Reuse the synthetic manifest, error shapes and validation pattern.
+- **NEXT ACTION:** Review the [open fixture conventions](../contracts/v1/status/README.md#open-contract-decisions), then use the approved conventions to draft synthetic `calendar.read` cases for bounded date windows and pagination.
+- **Ledger synchronized?** No. The AEGIS ledger sync remains pending a separately scoped documentation update.

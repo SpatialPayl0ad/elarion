@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "staging",
+            "production"
+          ]
+        },
+        "module_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "contract_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "skill_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "approval": {
+                    "enum": [
+                      "none",
+                      "module_required"
+                    ]
+                  },
+                  "audit": {
+                    "enum": [
+                      "metadata"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "query",
+                      "command"
+                    ]
+                  },
+                  "input_schema": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "output_schema": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "skill_id",
+                  "version",
+                  "scopes",
+                  "approval",
+                  "audit",
+                  "kind",
+                  "input_schema",
+                  "output_schema"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "skill_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "approval": {
+                    "enum": [
+                      "none",
+                      "module_required"
+                    ]
+                  },
+                  "audit": {
+                    "enum": [
+                      "metadata"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "event"
+                    ]
+                  },
+                  "payload_schema": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "skill_id",
+                  "version",
+                  "scopes",
+                  "approval",
+                  "audit",
+                  "kind",
+                  "payload_schema"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "module_id",
+        "instance_id",
+        "environment",
+        "module_version",
+        "contract_versions",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "statusInput": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "staging",
+            "production"
+          ]
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "capability_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "skill_id": {
+          "enum": [
+            "status.read"
+          ]
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "input": {
+          "$ref": "#/$defs/statusInput"
+        }
+      },
+      "required": [
+        "request_id",
+        "module_id",
+        "instance_id",
+        "environment",
+        "contract_version",
+        "capability_version",
+        "skill_id",
+        "deadline_at",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "statusData": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "enum": [
+            "healthy",
+            "degraded"
+          ]
+        },
+        "dispatcher": {
+          "enum": [
+            "ready",
+            "degraded",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale"
+          ]
+        }
+      },
+      "required": [
+        "service",
+        "dispatcher",
+        "freshness"
+      ],
+      "additionalProperties": true
+    },
+    "success": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "staging",
+            "production"
+          ]
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "capability_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": true
+        },
+        "data": {
+          "$ref": "#/$defs/statusData"
+        }
+      },
+      "required": [
+        "request_id",
+        "module_id",
+        "instance_id",
+        "environment",
+        "contract_version",
+        "capability_version",
+        "observed_at",
+        "provenance",
+        "data"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "UNAUTHENTICATED",
+                "FORBIDDEN",
+                "INVALID_INPUT",
+                "INCOMPATIBLE_VERSION",
+                "DEADLINE_EXCEEDED",
+                "UNAVAILABLE"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "request_id",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/success"
+        },
+        {
+          "$ref": "#/$defs/error"
+        }
+      ]
+    }
+  }
+}

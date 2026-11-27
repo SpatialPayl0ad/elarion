@@ -7,3 +7,4 @@
 | 2026-11-27 | Contract v1 uses authenticated enrollment, independent capability grants, and versioned interfaces or adapters. | CORE-01 design |
 | 2026-11-27 | Political Receipts is the first planned independent module pilot. Its scope is read-only status, calendar, and delivery reconciliation evidence. | CORE-01 design with PR-04/05 boundaries |
 | 2026-11-27 | The AEGIS master plan retains cross-module priorities and release gates pending an explicit coordinated migration. | [Canonical master plan](https://github.com/SpatialPayl0ad/aegis/blob/main/docs/ELARION_MASTER_PLAN.md) |
+| 2026-11-27 | Adopt synthetic JSON Schema 2020-12 fixtures and a local binding test double for `status.read`. Freshness, provenance, and binding conventions remain fixture-local pending review. | [CORE-01 validation](../contracts/v1/status/README.md) |

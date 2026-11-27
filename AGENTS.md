@@ -1,0 +1,5 @@
+# ELARION repository instructions
+
+Before working, read the relevant sections of AEGIS [instructions](https://github.com/SpatialPayl0ad/aegis/blob/main/AGENTS.md), [canonical architecture](https://github.com/SpatialPayl0ad/aegis/blob/main/docs/architecture/ELARION_PLATFORM_ARCHITECTURE.md), [master plan](https://github.com/SpatialPayl0ad/aegis/blob/main/docs/ELARION_MASTER_PLAN.md), [release ledger](https://github.com/SpatialPayl0ad/aegis/blob/main/PROJECT_STATUS.md), and [handoff](https://github.com/SpatialPayl0ad/aegis/blob/main/docs/WORK_SESSION_HANDOFF.md). Use this repository's [handoff](docs/WORK_SESSION_HANDOFF.md) for the current branch checkpoint. Reuse master-plan IDs and prior validation where applicable.
+
+Work on a dedicated branch. Keep Present Day applications independent. Use synthetic fixtures for local contract development. Live access, persistent changes, provider operations, merges, and deployments require their own authorization. Record the changed files, actual validation, blockers, and one next action in the handoff. Sync the cross-project ledger when authorized and report any outstanding sync.

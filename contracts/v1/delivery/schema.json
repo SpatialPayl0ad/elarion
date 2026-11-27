@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "job_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        }
+      },
+      "required": [
+        "channel",
+        "job_ref"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "staging",
+            "production"
+          ]
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "capability_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "skill_id": {
+          "enum": [
+            "delivery.read"
+          ]
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "input": {
+          "$ref": "#/$defs/input"
+        }
+      },
+      "required": [
+        "request_id",
+        "module_id",
+        "instance_id",
+        "environment",
+        "contract_version",
+        "capability_version",
+        "skill_id",
+        "deadline_at",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "approved",
+            "queued",
+            "submitted",
+            "published",
+            "failed",
+            "cancelled",
+            "expired"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            "record_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          },
+          "required": [
+            "source",
+            "record_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "state",
+        "observed_at",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "provider": {
+      "type": "object",
+      "properties": {
+        "submission_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "package_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "job_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "state": {
+          "enum": [
+            "accepted",
+            "scheduled",
+            "published",
+            "failed",
+            "cancelled",
+            "expired",
+            "ambiguous"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            "record_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          },
+          "required": [
+            "source",
+            "record_ref"
+          ],
+          "additionalProperties": false
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "public_url": {
+          "type": "string",
+          "pattern": "^https://facebook\\.example/posts/[a-z0-9-]+$"
+        }
+      },
+      "required": [
+        "submission_ref",
+        "package_ref",
+        "job_ref",
+        "channel",
+        "state",
+        "observed_at",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "published_at",
+              "public_url"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "published_at"
+                  ]
+                },
+                {
+                  "required": [
+                    "public_url"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "package_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "job_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "submission_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "submission_job_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          }
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            "record_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          },
+          "required": [
+            "source",
+            "record_ref"
+          ],
+          "additionalProperties": false
+        },
+        "application": {
+          "$ref": "#/$defs/application"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provider"
+          }
+        }
+      },
+      "required": [
+        "package_ref",
+        "job_ref",
+        "channel",
+        "submission_ref",
+        "submission_job_refs",
+        "observed_at",
+        "provenance",
+        "application",
+        "observations"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "package_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "job_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "submission_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application": {
+          "$ref": "#/$defs/application"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provider"
+          }
+        },
+        "outcome": {
+          "enum": [
+            "not_submitted",
+            "accepted",
+            "scheduled",
+            "confirmed",
+            "failed",
+            "cancelled",
+            "expired",
+            "unknown",
+            "stale",
+            "needs_review"
+          ]
+        },
+        "public_url": {
+          "type": "string",
+          "pattern": "^https://facebook\\.example/posts/[a-z0-9-]+$"
+        }
+      },
+      "required": [
+        "package_ref",
+        "job_ref",
+        "channel",
+        "submission_ref",
+        "application",
+        "observations",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "public_url"
+            ],
+            "properties": {
+              "submission_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "observations": {
+                "contains": {
+                  "properties": {
+                    "state": {
+                      "const": "published"
+                    },
+                    "provenance": {
+                      "properties": {
+                        "source": {
+                          "const": "synthetic-facebook-record"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "public_url"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "success": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "instance_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "environment": {
+          "enum": [
+            "local",
+            "staging",
+            "production"
+          ]
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "capability_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            },
+            "record_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          },
+          "required": [
+            "source",
+            "record_ref"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        }
+      },
+      "required": [
+        "request_id",
+        "module_id",
+        "instance_id",
+        "environment",
+        "contract_version",
+        "capability_version",
+        "observed_at",
+        "provenance",
+        "data"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

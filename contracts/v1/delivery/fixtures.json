@@ -1,0 +1,843 @@
+{
+  "now": "2026-11-27T15:00:00Z",
+  "request": {
+    "request_id": "synthetic-delivery",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "contract_version": "1.0.0",
+    "capability_version": "1.0.0",
+    "skill_id": "delivery.read",
+    "deadline_at": "2026-11-27T15:01:00Z",
+    "input": {
+      "channel": "synthetic-editorial",
+      "job_ref": "job-alpha"
+    }
+  },
+  "grant": {
+    "principal": "synthetic-reader",
+    "audience": "synthetic-delivery-binding",
+    "issuer": "synthetic-registry",
+    "expires_at": "2026-11-27T15:02:00Z",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "skill_id": "delivery.read",
+    "resource": "fixture/delivery",
+    "scopes": [
+      "pr.delivery.read"
+    ],
+    "revoked": false,
+    "jobs_by_channel": {
+      "synthetic-editorial": [
+        "job-alpha"
+      ]
+    }
+  },
+  "snapshot": {
+    "package_ref": "package-alpha",
+    "job_ref": "job-alpha",
+    "channel": "synthetic-editorial",
+    "submission_ref": "submission-alpha",
+    "observed_at": "2026-11-27T14:59:55Z",
+    "provenance": {
+      "source": "synthetic-delivery-projection",
+      "record_ref": "snapshot-alpha"
+    },
+    "application": {
+      "state": "submitted",
+      "observed_at": "2026-11-27T14:59:55Z",
+      "provenance": {
+        "source": "synthetic-pr-record",
+        "record_ref": "application-alpha"
+      }
+    },
+    "submission_job_refs": [
+      "job-alpha"
+    ],
+    "observations": []
+  },
+  "cases": [
+    {
+      "name": "approved without submission",
+      "overrides": {
+        "state": "approved",
+        "submission_ref": null,
+        "submission_job_refs": []
+      },
+      "expected": "not_submitted"
+    },
+    {
+      "name": "queued without evidence",
+      "overrides": {
+        "state": "queued"
+      },
+      "expected": "unknown"
+    },
+    {
+      "name": "local published without evidence",
+      "overrides": {
+        "state": "published"
+      },
+      "expected": "unknown"
+    },
+    {
+      "name": "provider accepted",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "accepted",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-accepted"
+            }
+          }
+        ]
+      },
+      "expected": "accepted"
+    },
+    {
+      "name": "scheduled",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "accepted",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-accepted"
+            }
+          },
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "scheduled",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-scheduled"
+            }
+          }
+        ]
+      },
+      "expected": "scheduled"
+    },
+    {
+      "name": "scheduled despite local published",
+      "overrides": {
+        "state": "published",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "scheduled",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-scheduled"
+            }
+          }
+        ]
+      },
+      "expected": "scheduled"
+    },
+    {
+      "name": "authoritative publication",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "confirmed"
+    },
+    {
+      "name": "authoritative publication after reservation",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "scheduled",
+            "observed_at": "2026-11-27T14:59:10Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-scheduled"
+            }
+          },
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "confirmed"
+    },
+    {
+      "name": "failed",
+      "overrides": {
+        "state": "failed",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "failed",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-failed"
+            }
+          }
+        ]
+      },
+      "expected": "failed"
+    },
+    {
+      "name": "cancelled",
+      "overrides": {
+        "state": "cancelled",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "cancelled",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-cancelled"
+            }
+          }
+        ]
+      },
+      "expected": "cancelled"
+    },
+    {
+      "name": "expired",
+      "overrides": {
+        "state": "expired",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "expired",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-expired"
+            }
+          }
+        ]
+      },
+      "expected": "expired"
+    },
+    {
+      "name": "ambiguous",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "ambiguous",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-ambiguous"
+            }
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "contradictory terminal evidence",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          },
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "failed",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-failed"
+            }
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "contradictory application state",
+      "overrides": {
+        "state": "cancelled",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "conflicting post URLs",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          },
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-other"
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "duplicate submission ownership",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ],
+        "submission_job_refs": [
+          "job-alpha",
+          "job-other"
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "stale publication observation",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:58:00Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:57:00Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "stale"
+    },
+    {
+      "name": "stale snapshot",
+      "overrides": {
+        "observed_at": "2026-11-27T14:58:00Z",
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:58:00Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:57:00Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ],
+        "application": {
+          "state": "submitted",
+          "observed_at": "2026-11-27T14:58:00Z",
+          "provenance": {
+            "source": "synthetic-pr-record",
+            "record_ref": "application-alpha"
+          }
+        }
+      },
+      "expected": "stale"
+    },
+    {
+      "name": "untrusted publication assertion",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-pr-record",
+              "record_ref": "claimed-post"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "wrong job on provider evidence",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-other",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "wrong channel on provider evidence",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "other-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "wrong package on provider evidence",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-other",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "wrong submission on provider evidence",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-other",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "publication after observation",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:56Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "future provider observation",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T15:00:01Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "missing provenance",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "malformed timestamp",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-31T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "missing post evidence URL",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": null
+          }
+        ]
+      },
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "name": "reservation observed after publication",
+      "overrides": {
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          },
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "scheduled",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-provider-record",
+              "record_ref": "evidence-scheduled"
+            }
+          }
+        ]
+      },
+      "expected": "needs_review"
+    },
+    {
+      "name": "stale application observation",
+      "overrides": {
+        "application": {
+          "state": "submitted",
+          "observed_at": "2026-11-27T14:58:00Z",
+          "provenance": {
+            "source": "synthetic-pr-record",
+            "record_ref": "application-alpha"
+          }
+        },
+        "observations": [
+          {
+            "package_ref": "package-alpha",
+            "job_ref": "job-alpha",
+            "channel": "synthetic-editorial",
+            "submission_ref": "submission-alpha",
+            "state": "published",
+            "observed_at": "2026-11-27T14:59:55Z",
+            "provenance": {
+              "source": "synthetic-facebook-record",
+              "record_ref": "evidence-publication"
+            },
+            "published_at": "2026-11-27T14:59:30Z",
+            "public_url": "https://facebook.example/posts/post-alpha"
+          }
+        ]
+      },
+      "expected": "stale"
+    }
+  ],
+  "denials": [
+    {
+      "name": "missing grant",
+      "grant": null,
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "wrong audience",
+      "grant": {
+        "audience": "synthetic-status-binding"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "expired grant",
+      "grant": {
+        "expires_at": "2026-11-27T15:00:00Z"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "revoked",
+      "grant": {
+        "revoked": true
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong channel",
+      "input": {
+        "channel": "other-editorial"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong job",
+      "input": {
+        "job_ref": "job-other"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong environment",
+      "request": {
+        "environment": "staging"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "missing scope",
+      "grant": {
+        "scopes": []
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong resource",
+      "grant": {
+        "resource": "fixture/status"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "unsupported contract",
+      "request": {
+        "contract_version": "2.0.0"
+      },
+      "code": "INCOMPATIBLE_VERSION"
+    },
+    {
+      "name": "unsupported capability",
+      "request": {
+        "capability_version": "1.1.0"
+      },
+      "code": "INCOMPATIBLE_VERSION"
+    },
+    {
+      "name": "malformed job",
+      "input": {
+        "job_ref": "../job-alpha"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "expired request",
+      "request": {
+        "deadline_at": "2026-11-27T15:00:00Z"
+      },
+      "code": "DEADLINE_EXCEEDED"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "now": "2026-11-27T15:00:00Z",
+  "max_age_seconds": 60,
+  "manifests": [
+    {
+      "module_id": "political-receipts",
+      "instance_id": "fixture",
+      "environment": "local",
+      "module_version": "1.0.0",
+      "contract_versions": [
+        "1.0.0"
+      ],
+      "capabilities": [
+        {
+          "kind": "query",
+          "skill_id": "status.read",
+          "version": "1.0.0",
+          "scopes": [
+            "pr.status.read"
+          ],
+          "approval": "none",
+          "audit": "metadata",
+          "input_schema": "schema.json#/$defs/statusInput",
+          "output_schema": "schema.json#/$defs/statusData"
+        }
+      ]
+    },
+    {
+      "module_id": "synthetic-peer",
+      "instance_id": "fixture",
+      "environment": "local",
+      "module_version": "1.0.0",
+      "contract_versions": [
+        "1.0.0"
+      ],
+      "capabilities": [
+        {
+          "kind": "query",
+          "skill_id": "status.read",
+          "version": "1.0.0",
+          "scopes": [
+            "peer.status.read"
+          ],
+          "approval": "none",
+          "audit": "metadata",
+          "input_schema": "schema.json#/$defs/statusInput",
+          "output_schema": "schema.json#/$defs/statusData"
+        }
+      ]
+    }
+  ],
+  "request": {
+    "request_id": "synthetic-status",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "contract_version": "1.0.0",
+    "capability_version": "1.0.0",
+    "skill_id": "status.read",
+    "deadline_at": "2026-11-27T15:01:00Z",
+    "input": {}
+  },
+  "grant": {
+    "principal": "synthetic-reader",
+    "audience": "synthetic-status-binding",
+    "issuer": "synthetic-registry",
+    "expires_at": "2026-11-27T15:02:00Z",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "skill_id": "status.read",
+    "resource": "fixture/status",
+    "scopes": [
+      "pr.status.read"
+    ],
+    "revoked": false
+  },
+  "responses": {
+    "success": {
+      "request_id": "synthetic-status",
+      "module_id": "political-receipts",
+      "instance_id": "fixture",
+      "environment": "local",
+      "contract_version": "1.0.0",
+      "capability_version": "1.0.0",
+      "observed_at": "2026-11-27T14:59:50Z",
+      "provenance": {
+        "source": "synthetic-status-projection"
+      },
+      "data": {
+        "service": "healthy",
+        "dispatcher": "ready",
+        "freshness": "fresh"
+      }
+    },
+    "degraded": {
+      "request_id": "synthetic-status",
+      "module_id": "political-receipts",
+      "instance_id": "fixture",
+      "environment": "local",
+      "contract_version": "1.0.0",
+      "capability_version": "1.0.0",
+      "observed_at": "2026-11-27T14:59:50Z",
+      "provenance": {
+        "source": "synthetic-status-projection"
+      },
+      "data": {
+        "service": "degraded",
+        "dispatcher": "degraded",
+        "freshness": "fresh"
+      }
+    },
+    "stale": {
+      "request_id": "synthetic-status",
+      "module_id": "political-receipts",
+      "instance_id": "fixture",
+      "environment": "local",
+      "contract_version": "1.0.0",
+      "capability_version": "1.0.0",
+      "observed_at": "2026-11-27T14:55:00Z",
+      "provenance": {
+        "source": "synthetic-status-projection"
+      },
+      "data": {
+        "service": "healthy",
+        "dispatcher": "ready",
+        "freshness": "stale"
+      }
+    },
+    "unavailable": {
+      "request_id": "synthetic-status",
+      "error": {
+        "code": "UNAVAILABLE",
+        "message": "Request could not be completed."
+      }
+    }
+  },
+  "denials": [
+    {
+      "name": "unauthenticated",
+      "grant": null,
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "missing scope",
+      "grant": {
+        "scopes": []
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "revoked",
+      "grant": {
+        "revoked": true
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "wrong environment",
+      "request": {
+        "environment": "staging"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "wrong resource",
+      "grant": {
+        "resource": "different/status"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "wrong audience",
+      "grant": {
+        "audience": "different-binding"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "expired grant",
+      "grant": {
+        "expires_at": "2026-11-27T15:00:00Z"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "unsupported contract",
+      "request": {
+        "contract_version": "2.0.0"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "INCOMPATIBLE_VERSION",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "unsupported capability",
+      "request": {
+        "capability_version": "2.0.0"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "INCOMPATIBLE_VERSION",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "malformed timestamp",
+      "request": {
+        "deadline_at": "2026-02-30T15:01:00Z"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "expired request",
+      "request": {
+        "deadline_at": "2026-11-27T15:00:00Z"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "DEADLINE_EXCEEDED",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "malformed input",
+      "request": {
+        "input": {
+          "write": true
+        }
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Request could not be completed."
+        }
+      }
+    },
+    {
+      "name": "command attempt",
+      "request": {
+        "skill_id": "publish.now"
+      },
+      "expected": {
+        "request_id": "synthetic-status",
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Request could not be completed."
+        }
+      }
+    }
+  ]
+}

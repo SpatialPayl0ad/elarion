@@ -1,0 +1,293 @@
+{
+  "now": "2026-11-01T12:00:00Z",
+  "request": {
+    "request_id": "synthetic-calendar",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "contract_version": "1.0.0",
+    "capability_version": "1.0.0",
+    "skill_id": "calendar.read",
+    "deadline_at": "2026-11-01T12:01:00Z",
+    "input": {
+      "channel": "synthetic-editorial",
+      "start_at": "2026-11-01T05:15:00Z",
+      "end_at": "2026-11-01T08:15:00Z",
+      "page_size": 2
+    }
+  },
+  "grant": {
+    "principal": "synthetic-reader",
+    "audience": "synthetic-calendar-binding",
+    "issuer": "synthetic-registry",
+    "expires_at": "2026-11-01T12:02:00Z",
+    "module_id": "political-receipts",
+    "instance_id": "fixture",
+    "environment": "local",
+    "skill_id": "calendar.read",
+    "resource": "fixture/calendar",
+    "scopes": [
+      "pr.calendar.read"
+    ],
+    "revoked": false,
+    "channels": [
+      "synthetic-editorial"
+    ]
+  },
+  "snapshot": {
+    "observed_at": "2026-11-01T11:59:55Z",
+    "provenance": {
+      "source": "synthetic-calendar-snapshot"
+    },
+    "rows": [
+      {
+        "entry_id": "c",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-c",
+        "job_ref": null,
+        "slot_at": "2026-11-01T06:15:00Z",
+        "reservation": {
+          "state": "unknown",
+          "observed_at": "2026-11-01T11:55:00Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "b",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-b",
+        "job_ref": null,
+        "slot_at": "2026-11-01T05:15:00Z",
+        "reservation": {
+          "state": "unscheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "end",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-end",
+        "job_ref": "job-end",
+        "slot_at": "2026-11-01T08:15:00Z",
+        "reservation": {
+          "state": "scheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "other",
+        "channel": "other-editorial",
+        "package_ref": "package-other",
+        "job_ref": "job-other",
+        "slot_at": "2026-11-01T05:15:00Z",
+        "reservation": {
+          "state": "scheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "before",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-before",
+        "job_ref": "job-before",
+        "slot_at": "2026-11-01T04:15:00Z",
+        "reservation": {
+          "state": "scheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "a",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-a",
+        "job_ref": "job-a",
+        "slot_at": "2026-11-01T05:15:00Z",
+        "reservation": {
+          "state": "scheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      },
+      {
+        "entry_id": "d",
+        "channel": "synthetic-editorial",
+        "package_ref": "package-d",
+        "job_ref": null,
+        "slot_at": "2026-11-01T07:15:00Z",
+        "reservation": {
+          "state": "unscheduled",
+          "observed_at": "2026-11-01T11:59:50Z",
+          "provenance": {
+            "source": "synthetic-reservation-record"
+          }
+        }
+      }
+    ]
+  },
+  "expected_pages": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "c",
+      "d"
+    ]
+  ],
+  "denials": [
+    {
+      "name": "missing grant",
+      "grant": null,
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "wrong audience",
+      "grant": {
+        "audience": "synthetic-status-binding"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "expired grant",
+      "grant": {
+        "expires_at": "2026-11-01T12:00:00Z"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "name": "revoked grant",
+      "grant": {
+        "revoked": true
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "missing scope",
+      "grant": {
+        "scopes": []
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong channel",
+      "input": {
+        "channel": "other-editorial"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong environment",
+      "request": {
+        "environment": "staging"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "wrong resource",
+      "grant": {
+        "resource": "fixture/status"
+      },
+      "code": "FORBIDDEN"
+    },
+    {
+      "name": "unsupported contract",
+      "request": {
+        "contract_version": "2.0.0"
+      },
+      "code": "INCOMPATIBLE_VERSION"
+    },
+    {
+      "name": "unsupported capability",
+      "request": {
+        "capability_version": "1.1.0"
+      },
+      "code": "INCOMPATIBLE_VERSION"
+    },
+    {
+      "name": "reversed range",
+      "input": {
+        "end_at": "2026-11-01T04:15:00Z"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "empty range",
+      "input": {
+        "end_at": "2026-11-01T05:15:00Z"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "wide range",
+      "input": {
+        "end_at": "2026-12-03T00:00:00Z"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "non UTC",
+      "input": {
+        "start_at": "2026-11-01T01:15:00-04:00"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "invalid date",
+      "input": {
+        "start_at": "2026-02-30T00:00:00Z"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "oversized page",
+      "input": {
+        "page_size": 26
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "boolean page size",
+      "input": {
+        "page_size": true
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "malformed cursor",
+      "input": {
+        "cursor": "../2"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "unknown cursor",
+      "input": {
+        "cursor": "unissued"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "name": "expired request",
+      "request": {
+        "deadline_at": "2026-11-01T12:00:00Z"
+      },
+      "code": "DEADLINE_EXCEEDED"
+    }
+  ]
+}

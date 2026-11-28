@@ -1,11 +1,10 @@
 # Work session handoff
 
-- **Date / module / work item:** 2026-11-28 ET / ELARION / CORE-01 Foundation Session 005.
-- **Repository / branch / HEAD:** `SpatialPayl0ad/elarion` / `docs/foundation-session-005` / commit containing this checkpoint. Base is Foundation 004 at `4ae662ecb00a0ba1e1a53561dabc3e9113c8151c`.
-- **Production deployed commit:** Unchecked. PR feasibility was assessed from pinned repository source.
-- **Changed files and outcome:** Consolidated Contract v1 policies, mapped existing PR reads and gaps, and recorded decisions. Synthetic tests and schemas retain the Foundation 004 baseline.
-- **Evidence:** Static documentation regression checked local links and pinned route anchors. The previous Delivery 5/5, Calendar 8/8 and Status 10/10 remain baseline evidence. No fixture files changed. A fresh Python run was unavailable because the Windows interpreter lacks jsonschema.
-- **Still blocked:** Existing PR routes use broad editor authorization. Scoped projections, persisted authoritative evidence, and binding configuration are needed as described in the feasibility map. Independent staging or live routing requires the canonical CORE-01 Home gate and separate authorization.
-- **DO NOT REPEAT:** Foundation fixture inventories, live checks, or the PR route review at the same source commit.
-- **NEXT ACTION:** After separate authorization, write one offline test for the PR-owned Status projection using synthetic readiness input, scoped denial and zero provider calls.
-- **Ledger synchronized?** Foundations 001–004 are recorded on the separate [AEGIS documentation branch](https://github.com/SpatialPayl0ad/aegis/commit/9855a9cff2a5e4446ec3d80189560d0dadb7530b). AEGIS main still awaits separate merge approval.
+- **Date / module / work item:** 2026-11-28 ET / ELARION and Political Receipts / CORE-01 Foundation Session 006.
+- **Repository / branch / HEAD:** PR implementation on [`test/elarion-status-projection-20261128`](https://github.com/SpatialPayl0ad/pr-publishing/commit/924acfd59471e565f9bfc765f1bdbba8627e2607) at `924acfd59471e565f9bfc765f1bdbba8627e2607`, based on `84d9805`. This handoff is on `docs/foundation-session-006` based on ELARION `9194bcf`.
+- **Production deployed commit:** Unchecked. Synthetic validation only.
+- **Changed files and outcome:** PR owns an isolated `status_projection.py` and focused tests. The projection uses a server-owned enrollment, previously authenticated claims with current revocation, and an injected local reader. No route or existing runtime wiring changed.
+- **Evidence:** On Windows with Python 3.12.10, `python -m unittest discover -s run/tests -p test_elarion_status_projection.py -v` passed 6 tests. The 12 grant denials and 5 request rejection cases made zero protected reads. Each test asserted zero socket or DNS calls. PowerShell `Test-Json -SchemaFile` accepted the authorized response against the ELARION status schema at `9194bcf`, selecting `#/$defs/response`.
+- **Limitations:** The trusted claims, current revocation state, clock and local readiness sample were synthetic inputs. A binding must authenticate and resolve fresh grants and revocations independently. Provenance, freshness limits and live read semantics still need binding review. The AEGIS ledger branch records Foundations 001–004. This session did not update the ledger.
+- **DO NOT REPEAT:** Foundation inventories or readiness route source review at the same PR commit.
+- **NEXT ACTION:** After separate authorization, specify the trusted binding's grant verification and revocation lookup with offline fixtures. The canonical CORE-01 Home gate still applies before staging or independent module routing.

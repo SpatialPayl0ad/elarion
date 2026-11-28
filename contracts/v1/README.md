@@ -40,3 +40,25 @@ A protected, bounded health query MUST return instance identity, supported contr
 ## Compatibility
 
 Both parties select the highest mutually supported exact stable contract version and an exact compatible capability version for the requested operation. Across a major change, explicit support for that major is required. Minor changes may add optional fields and capabilities without changing previous semantics. Patch releases clarify or correct behavior within existing guarantees. Receivers ignore unknown optional response fields while validating required fields and recognized outcomes. Unknown security-relevant values, unsupported versions, or invalid responses fail closed. Breaking payload or behavior changes require a new capability major and immutable new schemas. A rollout can advertise old and new versions concurrently until consumers are migrated.
+
+## Read-only pilot policy
+
+### Evidence authority and time
+
+A confirmed historical publication MUST have an adapter-verified, attributable destination record or an approved provider result that explicitly attests destination success for the same submission. It MUST bind the publication event time and canonical destination reference to the correct package, job and destination. A queued job, reservation, editor attestation, stored URL, or mutable application status alone supplies no confirmation. Missing, ambiguous, duplicate-owned, or contradictory evidence leaves delivery unconfirmed and eligible for review. Preserve competing observations with their sources.
+
+Providers namespace submissions by provider, provider account or organization, provider channel, and provider submission ID. Bind that tuple to the canonical destination platform and account/page plus one PR job and package. Keep provider submission IDs, destination publication IDs, job IDs and package IDs distinct. If the ownership mapping is incomplete or conflicting, suppress confirmation and the derived publication URL. Use opaque references across the module boundary.
+
+Use UTC timestamps. Preserve source event time, source observation time, and adapter receipt time separately when available. Every observation used for decisions MUST retain source and an attributable record reference. Receipt or cache read time MUST NOT refresh source evidence. Server-owned configuration sets bounded freshness per capability and source and an explicit clock-skew allowance. Missing or implausibly future source times cannot establish freshness. Within permitted skew, clamp calculated negative age to zero while preserving the original timestamp. The historical event time does not age out; a response claiming current confirmation MUST have a fresh qualifying observation under the configured policy. A stale previously verified observation may remain as attributed history marked stale, without a current confirmed result. The synthetic 60-second window and zero skew remain fixture conventions.
+
+### Calendar continuation
+
+Use opaque, unguessable server-side handles or integrity-protected opaque tokens, with a finite configured TTL bounded by snapshot retention and the enrollment policy. Bind continuation to its snapshot, stable ordering position, canonical range, channel, page size, principal, module instance, environment and negotiated versions. Recheck current grants and resource scope before every continuation, including cached reads. An expired, invalid, or mismatched cursor returns a sanitized `INVALID_INPUT`; an authorized caller restarts from page one. Bindings MUST avoid leaking cursor contents or unrelated records.
+
+### Delegation, errors and module isolation
+
+Delegation MUST use short-lived authenticated claims bound to issuer, audience, principal, module instance and environment, capability and resource. Module-owned grants and revocation state are evaluated on every call before protected reads. If current authorization cannot be established, fail closed. Operator enrollment and capability declarations carry no action authority. A grant or outage in one module neither authorizes nor disables another. Use independently keyed credentials, caches and deadlines, with bounded retries for transient reads.
+
+Use `UNAUTHENTICATED` for absent, expired or invalid authentication. Use `FORBIDDEN` for revoked grants or scope and resource mismatches, without revealing resource existence. Use `INVALID_INPUT` for malformed requests and cursors and `INCOMPATIBLE_VERSION` for an authorized but unsupported version. Without a usable correlation ID, reject at the binding without inventing a contract response ID. A healthy read with degraded or stale evidence returns that observed state with provenance. Dependency failures or invalid upstream projections return sanitized `UNAVAILABLE`; elapsed caller deadlines use `DEADLINE_EXCEEDED`. An authorized successful delivery read can report an unknown outcome from incomplete evidence. `OUTCOME_UNKNOWN` covers ambiguous command execution.
+
+The pilot requires separate staging approval. Transport, production time budgets and the approved provider-evidence mapping remain staging design decisions.

@@ -130,4 +130,4 @@ RAS-01 is not complete until:
 
 ## Next authorized planning step
 
-Synchronize RAS-01 into the canonical AEGIS master plan and cross-project ledger, then define the minimal local schema and offline API contract using synthetic records. Do not open live source adapters or modify Present Day systems as part of that planning step.
+Review the coordinated ELARION and AEGIS documentation branches, then define the minimal local schema and offline API contract using synthetic records. Do not open live source adapters or modify Present Day systems as part of that planning step.

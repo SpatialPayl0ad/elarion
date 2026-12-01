@@ -20,3 +20,11 @@ ELARION Next resolves a module and capability from a server-owned registry and e
 | Present Day production | Existing module-owned workflows. Any future read integration requires separate approval, explicit grants, and a default-off enrollment gate |
 
 A disconnected, incompatible, or denied module fails independently. ELARION surfaces the result with provenance and freshness. An operator can disable an enrollment without changing the application. Existing application users continue through their module's entry point.
+
+## Neutral identity boundary (owner decision 2026-12-01)
+
+ELARION Identity is the planned neutral authentication authority for ELARION-owned experiences and independently registered modules. It is not part of Grey and does not make PR, AMS Toolkit, AEGIS, or ELARION subordinate to Grey. Grey remains an independent platform and reference implementation only.
+
+ELARION Identity may authenticate a user with a passkey and issue short-lived, audience-bound grants. Every application remains an equal client and retains its own data, deployment, authorization, approvals, audit, and recovery. No Grey cookie, account database, passkey material, issuer key, or runtime dependency is shared. Authentication never grants module authority by itself.
+
+The first pilot client is Political Receipts with read-only status, calendar, approval-status, and delivery scopes. Publishing and all mutations remain absent until separately designed, owner-approved, implemented, and accepted.

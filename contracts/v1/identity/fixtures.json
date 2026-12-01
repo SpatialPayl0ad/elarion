@@ -1,0 +1,72 @@
+{
+  "clients": {
+    "pr_read_only": {
+      "client_id": "pr-control-room",
+      "display_name": "Political Receipts Control Room",
+      "module_id": "political-receipts",
+      "redirect_uris": ["https://pr.example.invalid/auth/callback"],
+      "grant_types": ["authorization_code"],
+      "response_types": ["code"],
+      "pkce_methods": ["S256"],
+      "token_endpoint_auth_method": "none",
+      "allowed_scopes": [
+        "pr.status.read",
+        "pr.calendar.read",
+        "pr.approvals.read",
+        "pr.delivery.read"
+      ],
+      "enabled": true
+    },
+    "aegis_read_only": {
+      "client_id": "aegis-home",
+      "display_name": "AEGIS Home",
+      "module_id": "aegis-home",
+      "redirect_uris": ["https://aegis.example.invalid/auth/callback"],
+      "grant_types": ["authorization_code"],
+      "response_types": ["code"],
+      "pkce_methods": ["S256"],
+      "token_endpoint_auth_method": "none",
+      "allowed_scopes": ["aegis.status.read"],
+      "enabled": true
+    }
+  },
+  "grants": {
+    "valid_pr_read": {
+      "issuer": "https://identity.example.invalid",
+      "subject": "owner_subject_01",
+      "audience": "political-receipts",
+      "client_id": "pr-control-room",
+      "session_id": "session_pr_owner_01",
+      "auth_methods": ["passkey"],
+      "issued_at": 1796176800,
+      "expires_at": 1796177100,
+      "scopes": ["pr.status.read", "pr.calendar.read"],
+      "grant_version": 1
+    },
+    "invalid_pr_publish_escalation": {
+      "issuer": "https://identity.example.invalid",
+      "subject": "owner_subject_01",
+      "audience": "political-receipts",
+      "client_id": "pr-control-room",
+      "session_id": "session_pr_owner_01",
+      "auth_methods": ["passkey"],
+      "issued_at": 1796176800,
+      "expires_at": 1796177100,
+      "scopes": ["pr.status.read", "pr.publish"],
+      "grant_version": 1
+    },
+    "invalid_cross_client_audience": {
+      "issuer": "https://identity.example.invalid",
+      "subject": "owner_subject_01",
+      "audience": "aegis-home",
+      "client_id": "pr-control-room",
+      "session_id": "session_pr_owner_01",
+      "auth_methods": ["passkey"],
+      "issued_at": 1796176800,
+      "expires_at": 1796177100,
+      "scopes": ["pr.status.read"],
+      "grant_version": 1
+    }
+  }
+}
+
